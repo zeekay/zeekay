@@ -23,13 +23,15 @@
 
 ### Models
 
-Zen generates. Enso routes. Kai decides. Nio enforces.
+Zen generates. Enso routes. Kai decides. Jin predicts. Nio enforces.
 
 | Model | Focus & Architecture |
 |---|---|
-| [Zen](https://hanzo.ai/zen) | Open-weight foundation model family &mdash; language, code, vision, audio, embeddings ([weights](https://huggingface.co/zenlm)) |
-| [Enso](https://hanzo.ai/enso) | Adaptive model family & router &mdash; routes every call, in every modality, to the optimal model |
-| [Kai](https://hanzo.ai/kai) | Decision model &mdash; block speculative diffusion turning heterogeneous evidence into calibrated, typed decisions |
+| [Zen 7](https://hanzo.ai/zen7) | Open-weight flagship co-developed by Hanzo AI &amp; Zoo Labs Foundation &mdash; `Zen7-35B-A3B` looped MoE + ternary compression, Coder, Cyber, Mini, Nano, Max ([weights](https://huggingface.co/zenlm)) |
+| [Zen 8](https://hanzo.ai/zen8) | Successor planned to build on the Zen 7 architecture &mdash; planned to be Hanzo &amp; Zoo Labs Foundation's first openly trained model (3T+ total parameter class planned; final count &amp; architecture TBD in [open design sessions](https://hanzo.ai/zen8)) |
+| [Enso 2](https://hanzo.ai/enso) | Proprietary adaptive routing &amp; inference control plane powering `api.hanzo.ai` (Enso 1 masked-diffusion lineage; **Enso 3** research target toward unbounded recursive self-improvement &mdash; all Enso models proprietary &amp; unreleased) |
+| [Kai 2](https://hanzo.ai/kai) | Proprietary unified typed decision engine (`/v1/decisions` &amp; embedded native runtime) &mdash; calibrated abstention and authoritative policy integration |
+| [Jin 2](https://hanzo.ai/jin) | Predictive latent world models &amp; bounded dynamics &mdash; open `hanzo.jin.*.v1` schemas &amp; SDK ([`hanzoai/jin`](https://github.com/hanzoai/jin); Jin 1 JEPA archived) |
 | [Nio](https://hanzo.ai/nio) | Deterministic policy authority &mdash; joins on `allow < ask < deny`, governs action execution under invariant policy |
 | [Koma](https://hanzo.ai/koma) | Cinematic video generation, character continuity, and director camera control (`/v1/video`) |
 | [Iro](https://hanzo.ai/iro) | High-fidelity image synthesis, character sheets, inpainting and wide-gamut color (`/v1/images`)  |
@@ -37,9 +39,8 @@ Zen generates. Enso routes. Kai decides. Nio enforces.
 | [Oto](https://hanzo.ai/oto) | Frame-synchronized Foley, acoustic room impulse modeling, and environmental audio (`/v1/foley`)  |
 | [Koe](https://hanzo.ai/koe) | Directable speech synthesis, emotional modulation, voice cloning, and dubbing (`/v1/audio/speech`)  |
 | [Uta](https://hanzo.ai/uta) | Original song composition, cue-driven scoring, and multi-track music production (`/v1/music`) |
-| [Jin](https://hanzo.ai/realtime) | Real-time bidirectional streaming, voice activity detection (VAD), and conversational agent interaction |
 
-Hanzo builds and runs these for companies: [hanzo.ai/enterprise](https://hanzo.ai/enterprise) &middot; [hanzo.ai/contact](https://hanzo.ai/contact)
+[Benchmarks](https://hanzo.ai/benchmarks) &middot; [Papers](https://papers.hanzo.ai) &middot; [Blog](https://hanzo.blog) &middot; [Enterprise](https://hanzo.ai/enterprise) &middot; [Contact](https://hanzo.ai/contact)
 
 ---
 
@@ -55,32 +56,36 @@ Frontier AI, from the model weights to the cloud that serves them.
 |---|---|
 | [Cloud](https://github.com/hanzoai/cloud) | The open core of Hanzo Cloud &mdash; one Go binary |
 | [Engine](https://github.com/hanzoai/engine) | Native multimodal inference in one Rust binary &mdash; text, vision, audio, speech, image, embeddings |
-| [Decision](https://github.com/hanzoai/decision) | Typed decision runtime and Kai inference engine &mdash; CPU, CUDA, Vulkan, Metal |
+| [Kai](https://github.com/hanzoai/kai) | Examples and recipes for Kai 2 typed decisions (`/v1/decisions`; model proprietary) |
+| [Jin](https://github.com/hanzoai/jin) | Jin 2 predictive latent world models &amp; bounded dynamics &mdash; open `hanzo.jin.*.v1` schemas &amp; SDK |
 | [Trust](https://github.com/hanzoai/trust) | Deterministic policy authority (Nio) and runtime trust boundary |
-| [MCP](https://github.com/hanzoai/mcp) | Model Context Protocol server with 260+ tools for AI agents |
+| [MCP](https://github.com/hanzoai/mcp) | Model Context Protocol server with 19 canonical tools for AI agents |
 | [Agents](https://github.com/hanzoai/agents) | Multi-agent orchestration over the MCP tool surface |
 | [Crawl](https://github.com/hanzoai/crawl) | Read any web page as clean markdown &mdash; Go library, CLI and API |
 | [Code](https://github.com/hanzoai/code) | Open source AI code editor &mdash; any model, full data control |
 | [Guard](https://github.com/hanzoai/guard) | The safety layer for LLM applications |
 | [Gateway](https://github.com/hanzoai/gateway) | The trust boundary at `api.hanzo.ai` &mdash; identity, rate limits, metering |
 
-**[Zen LM](https://github.com/zenlm)** `Architect` &mdash; Open foundation models, from the edge to frontier scale.
+**[Zen LM](https://github.com/zenlm)** `Architect` &mdash; Open foundation models from Hanzo AI &amp; Zoo Labs Foundation, from edge to frontier scale ([Zen 7](https://hanzo.ai/zen7) &middot; [Zen 8](https://hanzo.ai/zen8) &middot; [Benchmarks](https://hanzo.ai/benchmarks#zen7) &middot; [White Paper](https://papers.hanzo.ai/pdfs/zen7_whitepaper.pdf)).
 
 | Foundation | Architecture & Role |
 |---|---|
-| [Zen6](https://huggingface.co/zenlm/zen6) | 27B dense model, NVFP4 |
-| [Zen6 Flash](https://huggingface.co/zenlm/zen6-flash) | 27B ternary vision-language model |
-| [Zen6 Coder](https://huggingface.co/zenlm/zen6-coder) | Agentic mixture-of-experts for code |
-| [Zen5](https://github.com/zenlm/zen5) | Mixture of Diverse Experts &mdash; compute scales with task difficulty |
+| [Zen 7](https://huggingface.co/zenlm/zen7-35b-a3b) | Open-weight flagship &mdash; `Zen7-35B-A3B` looped MoE + ternary compression (NVFP4, MLX, GGUF) |
+| [Zen 7 Coder](https://huggingface.co/zenlm/zen7-coder-35b-a3b-nvfp4) | Agentic coding specialist on the Zen 7 looped MoE architecture |
+| [Zen 7 Cyber](https://huggingface.co/zenlm/zen7-cyber-35b-a3b-nvfp4) | Defensive security, AppSec auditing, and policy verification specialist |
+| [Zen 7 Mini / Nano / Max](https://hanzo.ai/zen7) | Ternary edge (`Mini`, `Nano`) through frontier-scale (`Max`) variants across the Zen 7 family |
+| [Zen 8](https://hanzo.ai/zen8) | Planned successor building on Zen 7 &mdash; first openly trained 3T+ parameter class (open design sessions) |
+| [Zen 6](https://huggingface.co/zenlm/zen6) | Prior generation &mdash; 27B dense (NVFP4), Flash ternary VL, and Coder |
+| [Zen 5](https://github.com/zenlm/zen5) | Prior generation &mdash; Mixture of Diverse Experts scaling compute with task difficulty |
 | [Zen](https://github.com/zenlm/zen) | The open model family &mdash; language, code, vision, audio, 3D and world models |
 | [Zen VL](https://huggingface.co/zenlm/zen-vl-30b-instruct) | Vision-language models with function calling |
 | [Zen Omni](https://github.com/zenlm/zen-omni) | 30B hypermodal AI &mdash; text, vision, audio, video |
-| [Zen Director](https://huggingface.co/zenlm/zen-director) | Open diffusion transformer foundation for video research (Wan2.2 base) |
+| [Zen Director](https://huggingface.co/zenlm/zen-director) | Open diffusion transformer foundation for video research |
 | [Zen Artist](https://github.com/zenlm/zen-artist) | Open foundation for text-to-image synthesis, styling and inpainting |
-| [Zen 3D](https://github.com/zenlm/zen-3d) | Controllable image-to-3D asset generation based on TRELLIS |
+| [Zen 3D](https://github.com/zenlm/zen-3d) | Controllable image-to-3D asset generation |
 | [Zen World](https://github.com/zenlm/zen-world) | 3D world and scene generation |
 | [Zen Foley](https://huggingface.co/zenlm/zen-foley) | Open foundation for frame-synchronized audio and Foley synthesis |
-| [Zen Dub](https://github.com/zenlm/zen-dub) | Multilingual directable speech synthesis foundation (Qwen3-TTS base) |
+| [Zen Dub](https://github.com/zenlm/zen-dub) | Multilingual directable speech synthesis foundation |
 | [Zen Musician](https://github.com/zenlm/zen-musician) | Full-length song generation and latent diffusion music foundation |
 | [Satori](https://github.com/zenlm/satori) | Video generation in latent space with explicit temporal dynamics |
 | [Mu](https://github.com/zenlm/mu) | Full-length song generation with latent diffusion |
